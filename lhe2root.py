@@ -218,7 +218,10 @@ def main():
 
     # LHE → AWKWARD
     # arr is an array where each entry corresponds to an event (each entry will be an array of arrays containing general info about the event, list of particles etc.)
-    arr = pylhe.to_awkward(pylhe.read_lhe_with_attributes(LHE_FILE))
+    try:
+        arr = pylhe.to_awkward(pylhe.read_lhe_with_attributes(LHE_FILE))
+    except Exception:
+        arr = pylhe.to_awkward(pylhe.LHEFile.fromfile(LHE_FILE).events)
 
     # CHECK: the classification works only on events with exactly 6 final-state particles
     # (select_events would drop the others and kind_event would no longer be aligned with the events).

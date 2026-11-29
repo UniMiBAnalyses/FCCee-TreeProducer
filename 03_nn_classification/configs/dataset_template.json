@@ -1,0 +1,239 @@
+{
+  "_comment": "Template with every option and its default (see vbsnn/config.py for the meaning). Copy it and keep only what you change.",
+  "name": "my_dataset",
+  "output_dir": "../runs/my_dataset",
+  "input_files": [
+    "my_sample.root"
+  ],
+  "tree_name": "Events",
+  "label_branch": "kind_events",
+  "weight_branch": "Weight_weight",
+  "chunk_size": 250000,
+  "max_entries": null,
+  "exclude_branches": [
+    "eventNumber",
+    "*_truth"
+  ],
+  "luminosity_pb": 10800000.0,
+  "physics_weight_normalization": "subset",
+  "signals": "auto",
+  "process_names": {},
+  "background_codes": [
+    1,
+    2
+  ],
+  "background_name": "bkg",
+  "unlisted_codes": "background",
+  "exclude_codes": [],
+  "feature_engineering": {
+    "angle_prefixes": [
+      "phi"
+    ],
+    "pid_prefixes": [
+      "pdg"
+    ],
+    "sqrt_prefixes": [
+      "deta",
+      "dr"
+    ],
+    "cos_prefixes": [
+      "dphi"
+    ],
+    "momentum": {
+      "prefixes": [
+        "pt"
+      ],
+      "names": [
+        "neutrinos_pt"
+      ],
+      "scale": 120.0
+    },
+    "mass": {
+      "prefixes": [
+        "m_",
+        "mt_",
+        "mt2"
+      ],
+      "names": [
+        "m",
+        "neutrinos_m"
+      ],
+      "scale": 240.0
+    },
+    "missing_reconstruction": "auto",
+    "missing_values": []
+  },
+  "split": {
+    "test_size": 0.2,
+    "val_size": 0.1,
+    "random_state": 42,
+    "indices_file": null
+  },
+  "cascade": {
+    "apply_sb_cut": true,
+    "threshold": 0.5
+  },
+  "evaluation": {
+    "subsets": [
+      "train",
+      "val",
+      "test"
+    ],
+    "save_test_features": true,
+    "score_bins": 50,
+    "threshold_scan_points": 300,
+    "report_thresholds": [
+      0.5,
+      0.85,
+      0.95
+    ]
+  },
+  "datacards": {
+    "lumi_lnN": 1.001,
+    "ew_lnN": null,
+    "auto_mc_stats": true,
+    "region_prefix": "region_"
+  },
+  "networks": {
+    "sb": {
+      "mode": "train",
+      "model_path": null,
+      "scaler_path": null,
+      "exclude_branches": [],
+      "hidden_layers": [
+        256,
+        128
+      ],
+      "normalization": "layer",
+      "dropout": 0.0,
+      "l2": 0.0001,
+      "use_residual": false,
+      "loss": {
+        "type": "crossentropy",
+        "focal_gamma": 2.0,
+        "focal_alpha": 0.25
+      },
+      "optimizer": {
+        "type": "AdamW",
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "sgd_momentum": 0.9,
+        "global_clipnorm": 4.0,
+        "gradient_accumulation_steps": 1
+      },
+      "scheduler": {
+        "type": "ReduceLROnPlateau",
+        "plateau_factor": 0.5,
+        "plateau_patience": 20,
+        "min_lr": 1e-07,
+        "step_period": 20,
+        "step_gamma": 0.1,
+        "one_cycle_max_lr": 0.001,
+        "warmup_steps": 1000
+      },
+      "batch_size": 256,
+      "epochs": 200,
+      "early_stopping_patience": 200,
+      "checkpoint_monitor": null,
+      "checkpoint_mode": null,
+      "bootstrap": false,
+      "weights": {
+        "normalization": {
+          "mode": "per_class",
+          "alpha": 0.5
+        },
+        "balance_signal_channels": {
+          "enabled": false,
+          "mode": "per_class_sublinear",
+          "alpha": 0.3
+        },
+        "class_weight": {
+          "enabled": false,
+          "signal_multiplier": 1.0
+        },
+        "class_multipliers": null,
+        "unit_mean": true,
+        "validation": "raw"
+      },
+      "include_background_class": false,
+      "background_selection": {
+        "enabled": true,
+        "easy_fraction": 0.25,
+        "sample_size": null
+      },
+      "confusion_matrix_every": 5,
+      "use_for_inference": "best",
+      "seed": 42
+    },
+    "multi": {
+      "mode": "train",
+      "model_path": null,
+      "scaler_path": null,
+      "exclude_branches": [],
+      "hidden_layers": [
+        256,
+        128
+      ],
+      "normalization": "layer",
+      "dropout": 0.0,
+      "l2": 0.0001,
+      "use_residual": false,
+      "loss": {
+        "type": "crossentropy",
+        "focal_gamma": 2.0,
+        "focal_alpha": 0.25
+      },
+      "optimizer": {
+        "type": "AdamW",
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "sgd_momentum": 0.9,
+        "global_clipnorm": 4.0,
+        "gradient_accumulation_steps": 1
+      },
+      "scheduler": {
+        "type": "ReduceLROnPlateau",
+        "plateau_factor": 0.5,
+        "plateau_patience": 20,
+        "min_lr": 1e-07,
+        "step_period": 20,
+        "step_gamma": 0.1,
+        "one_cycle_max_lr": 0.001,
+        "warmup_steps": 1000
+      },
+      "batch_size": 256,
+      "epochs": 200,
+      "early_stopping_patience": 200,
+      "checkpoint_monitor": null,
+      "checkpoint_mode": null,
+      "bootstrap": false,
+      "weights": {
+        "normalization": {
+          "mode": "per_class",
+          "alpha": 0.5
+        },
+        "balance_signal_channels": {
+          "enabled": false,
+          "mode": "per_class_sublinear",
+          "alpha": 0.3
+        },
+        "class_weight": {
+          "enabled": false,
+          "signal_multiplier": 1.0
+        },
+        "class_multipliers": null,
+        "unit_mean": true,
+        "validation": "raw"
+      },
+      "include_background_class": true,
+      "background_selection": {
+        "enabled": true,
+        "easy_fraction": 0.25,
+        "sample_size": null
+      },
+      "confusion_matrix_every": 5,
+      "use_for_inference": "best",
+      "seed": 42
+    }
+  }
+}

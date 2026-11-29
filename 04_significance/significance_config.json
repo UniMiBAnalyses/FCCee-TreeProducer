@@ -1,0 +1,23 @@
+{
+  "_comment": "Settings shared by scan_nn.py and scan_cards.py. Keys starting with _ are ignored.",
+
+  "luminosity_nominal_ab": 10.8,
+  "_comment_nominal": "Luminosity at which the datacard yields are normalised (FCC-ee ZH run, 3 years).",
+
+  "luminosity_scan_ab": {"min": 0.001, "max": 19.2, "points": 30},
+  "luminosity_markers_ab": [3.6, 7.2, 10.8],
+
+  "_comment_reweightings": "Yield re-weightings applied on top of the datacards: factor on the signal (process id <= 0) and on the background (id > 0). fl = cards as they are; sl/fh = extrapolation from the fully leptonic final state with R = BR(V->had)/BR(V->lep) = 7/3: N_SL = 2 R N_FL, N_FH = R^2 N_FL (same factor on signal and background). Add your own (e.g. signal only).",
+  "reweightings": {
+    "fl": {"signal": 1.0,    "background": 1.0,    "title": ""},
+    "sl": {"signal": 4.6667, "background": 4.6667, "title": "semileptonic"},
+    "fh": {"signal": 5.4444, "background": 5.4444, "title": "fully hadronic"},
+    "sl_signal_only": {"signal": 4.6667, "background": 1.0, "title": "semileptonic, signal only rescaled"}
+  },
+
+  "datasets": {
+    "2l": {"label": "2 charged leptons", "short": "2 leptons", "color": "tab:blue"},
+    "4l": {"label": "4 charged leptons", "short": "4 leptons", "color": "tab:orange"},
+    "6l": {"label": "6 charged leptons", "short": "6 leptons", "color": "tab:green"}
+  }
+}

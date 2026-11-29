@@ -1,61 +1,45 @@
-# FCCee-TreeProducer
+# VBS at FCC-ee (240 GeV): simulation, NN classification and expected significance
 
-## Description
-This script converts an LHE file into a ROOT file with a structure inspired by NanoAOD, storing only branches analogous to the `LHEPart` collection.
+Code for the analysis of vector boson scattering (VBS) in e+e- collisions at
+FCC-ee, organised in the four steps of the analysis chain:
 
-On top of that, it classifies each event of a Vector Boson Scattering (VBS) sample at an e+e- collider and stores the result in a `kind_event` branch. The classification works for purely leptonic as well as semileptonic/hadronic final states.
+| Folder | Step | Main scripts |
+|---|---|---|
+| `01_xsec_scan/` | MadGraph5 cross-section scan versus sqrt(s) and plots | `xsec_scan.py`, `plot_xsec.py`, `plot_xsec_multi.py` |
+| `02_reconstruction/` | LHE -> ROOT conversion, sample comparison, detector-level reconstruction, kinematic variables | `lhe2root.py`, `convert_lhe_batch.py`, `reconstruct.py`, `plot_kinematics.py`, `compare_samples.py` |
+| `03_nn_classification/` | Two neural networks (S/B and VBS channel), cascade, evaluation, datacards | `train.py`, `apply.py`, `make_plots.py`, `make_datacards.py` |
+| `04_significance/` | Expected significance versus integrated luminosity with Combine (NN regions, kinematic analyses, re-weighted yields) | `make_single_signal_cards.py`, `scan_nn.py`, `scan_cards.py`, `kinematic/` |
 
-## Requirements
-- pylhe
-- awkward
-- uproot
-- numpy
+Typical chain:
 
-## Usage
-Run the script by providing an input LHE file and a name for the output ROOT file:
-```bash
-python3 lhe2root.py input.lhe output.root
+```text
+MG5 process dirs ──01──> xsec CSV + plots
+MG5 events ──02──> flat ROOT trees (kind_events, Weight_weight, kinematic variables)
+          ──03──> trained networks ──> evaluation records (.npz) ──> NN region datacards
+          ──04/kinematic──> datacards from single variables / optimised cuts
+          ──04──> significance vs luminosity (single datasets, combined, SL/FH extrapolations)
 ```
 
-While running, the script prints a check of the cross section (the sum of the normalised event weights must reproduce the cross section stored in the LHE file) and a summary of the number of events per `kind_event` code.
+Every folder has its own README with the details and examples.
 
-## Output
-The output file contains a TTree named `Events` with the following branches:
+## Requirements
 
-| Branch | Content |
-|---|---|
-| `LHEPart` | `eta`, `firstMotherIdx`, `lastMotherIdx`, `incomingpz`, `mass`, `pdgId`, `phi`, `pt`, `spin`, `status` for every particle of the event |
-| `Weight` | `weight` (event weight); if the LHE file contains reweighting weights, also `weights` |
-| `kind_event` | event classification code (see below) |
+Python >= 3.10 with the packages of `requirements.txt` (TensorFlow/Keras 3 only for
+`03_nn_classification`). Step `01` needs MadGraph5_aMC@NLO, step `04` the
+[CMS Combine](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/) tool
+(`combine`, `text2workspace.py`, `combineCards.py` in the PATH; without them a
+Python replica of the same likelihood is used).
 
-## Event classification (`kind_event`)
-The classification only uses the PDG ids and the status of the **mothers** of the final-state particles, never the type of the final-state particles themselves. It therefore works unchanged when the daughters of the vector bosons are leptons or quarks.
+```bash
+pip install -r requirements.txt
+```
 
-An event is classified as VBS if it has exactly 6 final-state particles (`status == 1`) such that:
-- 2 of them are electrons or electron neutrinos whose mother is an incoming e+/e- (the *tag* particles);
-- the other 4 are daughters of two vector bosons (W/Z) in intermediate state (`status == 2`), whose mother is in turn an incoming particle: 2 daughters per boson.
+## Conventions shared by all steps
 
-The events are then assigned to WW, WZ or ZZ according to the bosons. Events with a Higgs in intermediate state, with the tags and a Higgs decaying via ZZ\* or WW\*, are classified as ZZ+H or WW+H. All the other events are background.
-
-The set of codes is chosen event by event from the final state:
-- **purely leptonic** final state (no quarks or gluons): first column;
-- **semileptonic / hadronic** final state (at least one quark or gluon): second column.
-
-| Process | Leptonic | Semileptonic / hadronic |
-|---|---|---|
-| WW | -1 | -11 |
-| WZ | -2 | -12 |
-| ZZ | -3 | -13 |
-| ZZ with Higgs | -4 | -14 |
-| WW with Higgs | -5 | -15 |
-| Background | +1 | +11 |
-| Background with Higgs | +2 | +12 |
-
-Negative codes are signal, positive codes are background. The code `0` flags a VBS-like event that matches none of the categories (it should not occur).
-
-The codes are defined at the top of the script (`CODES_LEP`, `CODES_HAD`) and can be changed there.
-
-## Notes and limitations
-- **W, Z and H must appear as intermediate particles (`status == 2`) in the LHE file.** This is the case when the decays are done with MadSpin or with the MadGraph decay-chain syntax (e.g. `, (w+ > j j)`). If the final state is generated directly, without intermediate resonances, the VBS events cannot be recognised and end up in the background category.
-- **The classification needs exactly 6 final-state particles in every event.** If at least one event has a different number (for example an extra gluon), the script prints a warning, does not classify any event of the file, and writes the TTree **without** the `kind_event` branch.
-- The tag particles are identified only as electrons or electron neutrinos coming from the incoming particles. The script does not check that the sample contains only fusion diagrams: this depends on how the process is defined in MadGraph.
+* Event label branch `kind_events` (thesis codes; any coding can be configured in step 03): VBS signals `-5` (WW+H), `-4` (ZZ+H), `-3` (ZZ),
+  `-2` (WZ), `-1` (WW); background `1`, `2`.
+* Weight branch `Weight_weight`: MadGraph event weight; the expected yield of an
+  event at luminosity L is `w * L / N`, with N the number of events of the sample.
+* Nominal luminosity 10.8 ab^-1 (FCC-ee ZH run); 3.6 and 7.2 ab^-1 after one and two years.
+* Systematics in the datacards: luminosity (lnN 1.001) and EW-scheme cross-section
+  uncertainty per final state (2l 0.9717/1.0260, 4l 0.9758/1.0255, 6l 0.9658/1.0422).

@@ -1,0 +1,119 @@
+{
+  "_comment": "Example config of kinematic_datacards.py (single run). Keys starting with _ are ignored. Choose 'mode' (bins | cut | scan | rank) and edit the corresponding block.",
+  "lumi_pb": 10800000,
+  "tree": "Events",
+  "kind_branch": "kind_events",
+  "weight_branch": "Weight_weight",
+  "samples": [
+    {
+      "file": "data/pair2lep.root",
+      "total_events": 500000
+    }
+  ],
+  "processes": {
+    "WW": {
+      "codes": [
+        -1
+      ],
+      "signal": true
+    },
+    "WZ": {
+      "codes": [
+        -2
+      ],
+      "signal": false
+    },
+    "ZZ": {
+      "codes": [
+        -3
+      ],
+      "signal": false
+    },
+    "ZZ_H": {
+      "codes": [
+        -4
+      ],
+      "signal": false
+    },
+    "WW_H": {
+      "codes": [
+        -5
+      ],
+      "signal": false
+    },
+    "BKG": {
+      "codes": [
+        1,
+        2
+      ],
+      "signal": false
+    }
+  },
+  "_comment_processes": "'codes' = kind_events values merged in the process; optional 'scale' multiplies the yield (e.g. a branching-ratio correction factor); the leptonic codes are -1..-5 and +1,+2.",
+  "mode": "bins",
+  "format": "counting",
+  "bins": {
+    "variable": "dphi",
+    "nbins": 20,
+    "range": [
+      0,
+      3.1416
+    ],
+    "overflow": false
+  },
+  "per_region_cards": true,
+  "rank": {
+    "nbins": 40,
+    "min_bkg_raw": 20,
+    "quantiles": [
+      0.005,
+      0.995
+    ],
+    "validate": true,
+    "top": 15,
+    "exclude": [
+      "pdg"
+    ],
+    "cards_top": 1,
+    "per_signal": true
+  },
+  "cutflow": {
+    "max_steps": 4,
+    "min_gain": 0.05,
+    "candidates": 12,
+    "refine": true,
+    "refine_iters": 5,
+    "refine_tol": 0.001,
+    "cards": true
+  },
+  "scan": {
+    "variable": "dphi",
+    "range": [
+      0,
+      3.1416
+    ],
+    "n": 40,
+    "min_bkg_raw": 20,
+    "top": 8,
+    "validate": true
+  },
+  "_comment_syst": "Only luminosity and cross section (agreed with the supervisor). Asymmetric lnN = 'down/up' as a STRING. xs values: 2l 0.9717/1.0260 | 4l 0.9758/1.0255 | 6l 0.9658/1.0422. The xs line is applied to all processes (same nuisance name 'xs' in different channels = correlated when the cards are combined).",
+  "systematics": [
+    {
+      "name": "lumi",
+      "value": 1.001
+    },
+    {
+      "name": "xs",
+      "value": "0.9717/1.0260"
+    }
+  ],
+  "_comment_mcstat": "false = no MC-statistical nuisances (only lumi and xs). The low-MC-statistics warnings are still printed.",
+  "mc_stat": false,
+  "min_raw_warn": 10,
+  "outdir": "datacards_out",
+  "regions": {
+    "SR_low_dphi": "(dphi < 1.0) & (m > 100)",
+    "SR_high_dphi": "(dphi >= 1.0) & (m > 100)"
+  }
+}

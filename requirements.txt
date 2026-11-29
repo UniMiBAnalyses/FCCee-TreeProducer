@@ -1,0 +1,14 @@
+numpy
+scipy
+pandas
+matplotlib
+scikit-learn
+joblib
+uproot
+awkward
+vector              # 02_reconstruction
+pylhe               # 02_reconstruction (LHE reading)
+mplhep              # 02_reconstruction (plot style)
+mt2                 # 02_reconstruction (MT2 in the 2l category)
+tensorflow>=2.16    # Keras 3; only for 03_nn_classification
+boost-histogram     # only for the 'shapes' format of 04_significance/kinematic

@@ -1,0 +1,22 @@
+{
+    "_comment": "CSV file stem -> LaTeX label of the process (without $). Unknown stems are shown as they are.",
+    "VBSww":        "e^+ e^- \\to W W \\nu_e \\bar\\nu_e",
+    "VBSeeww":      "e^+ e^- \\to W W e^+ e^-",
+    "VBSeezz":      "e^+ e^- \\to Z Z e^+ e^-",
+    "VBSzz":        "e^+ e^- \\to Z Z \\nu_e \\bar\\nu_e",
+    "VBSewzve":     "e^+ e^- \\to W Z e^+ \\nu_e",
+    "VBSewzvetil":  "e^+ e^- \\to W Z e^- \\bar\\nu_e",
+    "VBShh":        "e^+ e^- \\to H H \\nu_e \\bar\\nu_e",
+    "VBShz":        "e^+ e^- \\to H Z \\nu_e \\bar\\nu_e",
+    "VBSeehh":      "e^+ e^- \\to H H e^+ e^-",
+    "VBSeezh":      "e^+ e^- \\to Z H e^+ e^-",
+    "VBSewhve":     "e^+ e^- \\to W H e^+ \\nu_e",
+    "VBSewhvetil":  "e^+ e^- \\to W H e^- \\bar\\nu_e",
+    "ee_in_zh":     "e^+ e^- \\to Z H",
+    "ee_wwee":      "e^+ e^- \\to W W e^+ e^-",
+    "ee_wwveve":    "e^+ e^- \\to W W \\nu_e \\bar\\nu_e",
+    "ee_wzeve":     "e^+ e^- \\to W Z e^+ \\nu_e",
+    "ee_wzevetil":  "e^+ e^- \\to W Z e^- \\bar\\nu_e",
+    "ee_zzee":      "e^+ e^- \\to Z Z e^+ e^-",
+    "ee_zzveve":    "e^+ e^- \\to Z Z \\nu_e \\bar\\nu_e"
+}

@@ -1,0 +1,20 @@
+{
+  "_comment": "Generator labels (kind_events) used by the plotting scripts: name, colour and drawing order. 'merge_presets' are ready-made --merge options (code -> code it is drawn as).",
+  "processes": {
+    "1":  {"name": "Bkg",        "color": "#3182BD"},
+    "2":  {"name": "Bkg with H", "color": "#2B8CBE"},
+    "-1": {"name": "WW",         "color": "#D62728"},
+    "-2": {"name": "WZ",         "color": "#2CA02C"},
+    "-3": {"name": "ZZ",         "color": "#9467BD"},
+    "-4": {"name": "ZZ with H",  "color": "#BCBD22"},
+    "-5": {"name": "WW with H",  "color": "#FF7F0E"}
+  },
+  "order": [1, 2, -2, -3, -4, -1, -5],
+  "merge_presets": {
+    "bkg":        {"2": 1},
+    "higgs":      {"-4": -3, "-5": -1},
+    "zz":         {"-4": -3},
+    "ww":         {"-5": -1},
+    "all":        {"2": 1, "-4": -3, "-5": -1}
+  }
+}

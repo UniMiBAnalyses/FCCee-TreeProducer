@@ -1,0 +1,144 @@
+{
+  "_comment": "Config of run_kinematic_all.py. Keys starting with _ are ignored. File paths are relative to the directory where the script is launched; total_events = number of events of the file. Datasets with 'like' reuse another dataset and re-weight its yields: 'scale_all' (every process), 'scale_signals' (signals only), 'scale' {process: factor} (overrides the others). 2 R = 4.667 is the semileptonic extrapolation factor, R = BR(V->had)/BR(V->lep) = 7/3.",
+  "outdir": "results",
+  "lumi_pb": 10800000,
+  "tree": "Events",
+  "kind_branch": "kind_events",
+  "weight_branch": "Weight_weight",
+  "format": "counting",
+  "systematics_common": [
+    {
+      "name": "lumi",
+      "value": 1.001
+    }
+  ],
+  "mc_stat": false,
+  "min_raw_warn": 10,
+  "rank": {
+    "nbins": 40,
+    "min_bkg_raw": 20,
+    "quantiles": [
+      0.005,
+      0.995
+    ],
+    "validate": true,
+    "top": 15,
+    "exclude": [
+      "pdg"
+    ],
+    "cards_top": 3
+  },
+  "cutflow": {
+    "enabled": true,
+    "max_steps": 4,
+    "min_gain": 0.1,
+    "candidates": 12,
+    "refine": true,
+    "refine_iters": 5,
+    "refine_tol": 0.001,
+    "cards": true
+  },
+  "summary_top_n": 3,
+  "robust_ratio": 0.7,
+  "datasets": {
+    "2l": {
+      "samples": [
+        {
+          "file": "data/pair2lep.root",
+          "total_events": 1550000
+        }
+      ],
+      "xs": "0.9717/1.0260",
+      "signals": {
+        "WW": -1,
+        "WZ": -2,
+        "ZZ": -3,
+        "ZZ_H": -4,
+        "WW_H": -5
+      },
+      "background": {
+        "BKG": [
+          1,
+          2
+        ]
+      }
+    },
+    "4l": {
+      "samples": [
+        {
+          "file": "data/reco4lep.root",
+          "total_events": 2212097
+        }
+      ],
+      "xs": "0.9758/1.0255",
+      "signals": {
+        "WW": -1,
+        "WZ": -2,
+        "ZZ": -3,
+        "ZZ_H": -4,
+        "WW_H": -5
+      },
+      "background": {
+        "BKG": [
+          1,
+          2
+        ]
+      }
+    },
+    "6l": {
+      "samples": [
+        {
+          "file": "data/allpairs6lep.root",
+          "total_events": 1250000
+        }
+      ],
+      "xs": "0.9658/1.0422",
+      "signals": {
+        "ZZ": -3,
+        "ZZ_H": -4
+      },
+      "background": {
+        "BKG": [
+          1,
+          2
+        ]
+      }
+    },
+    "2l_hadBR_all": {
+      "like": "2l",
+      "scale_all": 4.667
+    },
+    "4l_hadBR_all": {
+      "like": "4l",
+      "scale_all": 4.667
+    },
+    "6l_hadBR_all": {
+      "like": "6l",
+      "scale_all": 4.667
+    },
+    "2l_hadBR_sig": {
+      "like": "2l",
+      "scale_signals": 4.667
+    },
+    "4l_hadBR_sig": {
+      "like": "4l",
+      "scale_signals": 4.667
+    },
+    "6l_hadBR_sig": {
+      "like": "6l",
+      "scale_signals": 4.667
+    },
+    "_comment_reweight": "A: every process rescaled by 2R (Z grows by sqrt(2R)); B: only the signals (optimistic bound); C: per-process factors.",
+    "2l_reweight_per_process": {
+      "like": "2l",
+      "scale": {
+        "WW": 4.3,
+        "WZ": 4.8,
+        "ZZ": 5.4,
+        "ZZ_H": 5.4,
+        "WW_H": 4.3,
+        "BKG": 4.8
+      }
+    }
+  }
+}
