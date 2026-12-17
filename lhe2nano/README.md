@@ -49,3 +49,10 @@ Python:
     for event in lhe:
         for p in event.select(status=1):
             print (p.pdgId, p.pt, p.eta, [m.pdgId for m in event.mothers(p)])
+
+Example, e+e- -> W+W- (undecayed W) at sqrt(s) = 164 GeV, MG5 (lpp1 = lpp2 = 0, ebeam1 = ebeam2 = 82):
+
+    python lhe2nano.py -i ee_ww_164/Events/run_01/unweighted_events.lhe.gz -o ee_ww_164.root
+    root -l ee_ww_164.root draw.cxx
+
+Where draw.cxx plots dsigma/dcos(theta) of the W- with respect to the e- and the W+/W- helicity fractions (LHE spin column).
