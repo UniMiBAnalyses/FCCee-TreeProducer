@@ -50,9 +50,28 @@ Python:
         for p in event.select(status=1):
             print (p.pdgId, p.pt, p.eta, [m.pdgId for m in event.mothers(p)])
 
-Example, e+e- -> W+W- (undecayed W) at sqrt(s) = 164 GeV, MG5 (lpp1 = lpp2 = 0, ebeam1 = ebeam2 = 82):
+Example, e+e- -> W+W- (undecayed W) at sqrt(s) = 164 GeV.
+Generate with MadGraph5_aMC@NLO (e.g. v3.8.1), commands in ee_ww.mg5:
 
+    import model sm
+    generate e+ e- > w+ w-
+    output ee_ww_164
+    launch ee_ww_164
+    shower=OFF
+    madspin=OFF
+    done
+    set lpp1 0
+    set lpp2 0
+    set ebeam1 82
+    set ebeam2 82
+    set nevents 10000
+    done
+
+Run:
+
+    python3 MG5_aMC_v3_8_1/bin/mg5_aMC ee_ww.mg5
     python lhe2nano.py -i ee_ww_164/Events/run_01/unweighted_events.lhe.gz -o ee_ww_164.root
     root -l ee_ww_164.root draw.cxx
 
-Where draw.cxx plots dsigma/dcos(theta) of the W- with respect to the e- and the W+/W- helicity fractions (LHE spin column).
+Where draw.cxx plots mWW and the pT of W+ and W-, normalised to the cross section (pb).
+NB: at LO without ISR and with on-shell W, mWW = sqrt(s) and pT has the endpoint |p_W| = sqrt(E_beam^2 - mW^2) (16 GeV here).
